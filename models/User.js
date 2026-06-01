@@ -10,7 +10,8 @@ const userSchema = new mongoose.Schema({
     type: String, 
     required: true, 
     unique: true, 
-    lowercase: true 
+    lowercase: true,
+    match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Invalid email address']
   },
   password: { 
     type: String, 
@@ -22,9 +23,10 @@ const userSchema = new mongoose.Schema({
     enum: ["patient", "doctor", "admin"], 
     default: "patient" 
   },
-  phone: { 
-    type: String 
-  },
+  // phone: { 
+  //   type: String,
+  //   match: [/^\+?[1-9]\d{1,14}$/, 'Invalid phone number']
+  // },
   gender: { 
     type: String, 
     enum: ["male", "female", "other"] 

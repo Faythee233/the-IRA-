@@ -1,12 +1,12 @@
 const express = require ('express');
 const dotenv = require ('dotenv')
 const mongoose = require('mongoose');
-const authRoutes = require("./routes/auth routes");
-const userRoutes = require("./routes/user routes");
-const appointmentRoutes = require("./routes/appointment routes");
-const doctorRoutes = require("./routes/doctor routes");
-const paymentRoutes = require("./routes/payment routes");
-const adminRoutes = require("./routes/admin routes");
+const authRoutes = require("./routes/authroutes");
+const userRoutes = require("./routes/userroutes");
+const appointmentRoutes = require("./routes/appointmentroutes");
+const doctorRoutes = require("./routes/doctorroutes");
+const paymentRoutes = require("./routes/paymentroutes");
+const adminRoutes = require("./routes/adminroutes");
 
 
 // Load env vars
@@ -15,8 +15,8 @@ dotenv.config();
 // Connect to database
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI);
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log("MongoDB Connected");
   } catch (err) {
     console.error(`Error: ${err.message}`);
     process.exit(1);

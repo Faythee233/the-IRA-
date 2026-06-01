@@ -18,7 +18,9 @@ const paymentSchema = new mongoose.Schema({
   },
   currency: { 
     type: String, 
-    default: "NGN" 
+    default: "NGN",
+    uppercase: true,
+    match: [/^[A-Z]{3}$/, 'Invalid currency code']
   },
   status: { 
     type: String, 
@@ -28,7 +30,8 @@ const paymentSchema = new mongoose.Schema({
   paystackRef: { 
     type: String, 
     required: true,
-    unique: true
+    unique: true,
+    match: [/^[A-Za-z0-9_\-]+$/, 'Invalid paystack reference']
   },
   transactionId: { 
     type: String, 
@@ -41,6 +44,5 @@ const paymentSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 paymentSchema.index({ appointmentId: 1 });
-paymentSchema.index({ paystackRef: 1 }, { unique: true });
 
-module.exports = mongoose.model("Payment", paymentSchema);
+module.exports =  mongoose.model("Payment", paymentSchema);

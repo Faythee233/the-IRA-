@@ -1,2 +1,6 @@
 .env
 node_modules
+
+#  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMWMyZDVhNDA1MDg3NTRlZDBlNmZmNiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc4MDIzMTUxNCwiZXhwIjoxNzgwODM2MzE0fQ.k-GH_tbDLmNrb7yK-Wq0a5viSF0udpTbquQogvmA0Eo"
+#    "name": " Jane Doe",
+# "email": "jane.doe@exampl.com", # "password": "securePasswor123",

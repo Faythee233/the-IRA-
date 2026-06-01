@@ -14,11 +14,13 @@ const availabilitySlotSchema = new mongoose.Schema({
   },
   startTime: { 
     type: String, 
-    required: true 
+    required: true,
+    match: [/^([01]\d|2[0-3]):([0-5]\d)$/, 'Invalid time format (HH:MM)']
   },
   endTime: { 
     type: String, 
-    required: true 
+    required: true,
+    match: [/^([01]\d|2[0-3]):([0-5]\d)$/, 'Invalid time format (HH:MM)']
   },
   isBooked: { 
     type: Boolean, 
